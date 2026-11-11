@@ -96,7 +96,7 @@ export default function App() {
   };
 
   const handleOpenDirectCheckout = () => {
-    let url = 'https://pay.hotmart.com/R108431623F';
+    let url = 'https://pay.hotmart.com/R108431623F?checkoutMode=10';
     if (typeof window !== 'undefined' && window.location.search) {
       try {
         const u = new URL(url);

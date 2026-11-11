@@ -12,7 +12,7 @@ interface OfferSectionProps {
 }
 
 export const OfferSection: React.FC<OfferSectionProps> = ({ onCtaClick }) => {
-  const BASE_CHECKOUT_URL = 'https://pay.hotmart.com/R108431623F';
+  const BASE_CHECKOUT_URL = 'https://pay.hotmart.com/R108431623F?checkoutMode=10';
   const [checkoutUrl, setCheckoutUrl] = useState(BASE_CHECKOUT_URL);
 
   useEffect(() => {

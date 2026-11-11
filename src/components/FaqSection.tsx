@@ -8,7 +8,7 @@ interface FaqSectionProps {
 
 export const FaqSection: React.FC<FaqSectionProps> = ({ onCtaClick }) => {
   const [openId, setOpenId] = useState<string | null>(null);
-  const BASE_CHECKOUT_URL = 'https://pay.hotmart.com/R108431623F';
+  const BASE_CHECKOUT_URL = 'https://pay.hotmart.com/R108431623F?checkoutMode=10';
   const [checkoutUrl, setCheckoutUrl] = useState(BASE_CHECKOUT_URL);
 
   useEffect(() => {
