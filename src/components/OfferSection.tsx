@@ -46,7 +46,7 @@ export const OfferSection: React.FC<OfferSectionProps> = ({ onCtaClick }) => {
         
         {/* 1. CABEÇALHO DA SESSÃO */}
         <h2 className="mt-2 mx-auto max-w-3xl font-heading text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#173B4D] text-balance break-words">
-          Receba a <span className="font-migra italic text-[#C4932F]">oferta</span> do Atlas Bíblico Visual <span className="font-migra italic text-[#C4932F]">completo</span>
+          Tenha o Atlas <span className="font-migra italic text-[#C4932F]">completo</span> para consultar sempre que estudar a <span className="font-migra italic text-[#C4932F]">Bíblia</span>
         </h2>
 
         {/* Subtítulo de apoio */}
