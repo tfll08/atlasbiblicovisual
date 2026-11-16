@@ -14,6 +14,11 @@ interface TestimonialImage {
 
 const TESTIMONIAL_IMAGES: TestimonialImage[] = [
   {
+    id: 'depoimento-11',
+    src: 'https://i.imgur.com/4EnNzHw.png',
+    alt: 'Depoimento de leitor sobre o Atlas Bíblico Visual',
+  },
+  {
     id: 'depoimento-1',
     src: '/images/depoimentos/depoimento-1.webp',
     fallbackSrc: 'https://i.imgur.com/ORTcK0u.png',
