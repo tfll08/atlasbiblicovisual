@@ -144,13 +144,13 @@ export const OfferSection: React.FC<OfferSectionProps> = ({ onCtaClick }) => {
               </span>
             </div>
 
-            {/* Preço final em tipografia bem grande e pesada: "$8,90" */}
+            {/* Preço final em tipografia bem grande e pesada: "$9,90" */}
             <div className="mt-2 flex items-baseline justify-center gap-1 sm:gap-1.5 whitespace-nowrap">
               <span className="text-3xl sm:text-4xl lg:text-5xl font-bold accent-serif text-[#C4932F] self-end mb-2 sm:mb-4">
                 $
               </span>
               <span className="text-7xl sm:text-8xl lg:text-9xl font-black tracking-tight leading-none text-[#173B4D]">
-                8
+                9
               </span>
               <span className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#173B4D] self-end mb-2 sm:mb-4">
                 ,90
