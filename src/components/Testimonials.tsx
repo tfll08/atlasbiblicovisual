@@ -375,19 +375,6 @@ export const Testimonials: React.FC<TestimonialsProps> = ({ onCtaClick }) => {
             </span>
           </div>
         </div>
-
-        {/* Section CTA Button leading to offer */}
-        {onCtaClick && (
-          <div className="mt-10 sm:mt-14 flex justify-center">
-            <button
-              onClick={onCtaClick}
-              className="inline-flex w-full sm:w-auto items-center justify-center rounded-xl bg-[#173B4D] px-8 sm:px-12 py-4 text-center text-sm font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#173B4D]/90 shadow-md cursor-pointer"
-            >
-              Quero garantir meu acesso ao atlas
-            </button>
-          </div>
-        )}
-
       </div>
     </section>
   );

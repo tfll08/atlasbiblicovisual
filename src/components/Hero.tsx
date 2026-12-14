@@ -1,59 +1,34 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
+import { Check } from 'lucide-react';
 
 interface HeroProps {
   onCtaClick: () => void;
 }
 
-const AUDIENCE_ITEMS = [
-  'quem estuda a Bíblia',
-  'professores de EBD',
-  'líderes e pregadores',
-  'quem prepara aulas e mensagens',
+const TRUST_ITEMS = [
+  'Acesso imediato',
+  'Pagamento único',
+  'Garantia de 7 dias',
 ];
 
 export const Hero: React.FC<HeroProps> = ({ onCtaClick }) => {
-  const [audienceIndex, setAudienceIndex] = useState(0);
-  const [isFading, setIsFading] = useState(false);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setIsFading(true);
-      setTimeout(() => {
-        setAudienceIndex((prev) => (prev + 1) % AUDIENCE_ITEMS.length);
-        setIsFading(false);
-      }, 350);
-    }, 2800);
-
-    return () => clearInterval(interval);
-  }, []);
-
   return (
-    <section id="hero" className="bg-white px-3.5 xs:px-4 sm:px-6 pt-8 sm:pt-14 pb-16 sm:pb-24">
+    <section id="hero" className="bg-white px-3.5 xs:px-4 sm:px-6 pt-8 sm:pt-14 pb-14 sm:pb-20">
       <div className="mx-auto max-w-6xl text-center">
-        
-        {/* Product Label above Headline */}
-        <div className="mb-5 sm:mb-7 flex items-center justify-center">
-          <div className="inline-flex items-center rounded-full bg-[#FAF8F5] px-4 sm:px-5 py-1.5 sm:py-2 border border-[#EAE5DB] shadow-2xs">
-            <span className="font-heading text-xs sm:text-sm font-bold uppercase tracking-[0.16em] text-[#173B4D]">
-              PARA ESTUDAR A BÍBLIA COM MAIS CONTEXTO
-            </span>
-          </div>
-        </div>
 
         {/* Big Editorial Headline */}
         <h1 className="mx-auto w-full max-w-4xl sm:max-w-5xl font-heading text-[1.65rem] xs:text-[1.9rem] sm:text-4xl md:text-5xl lg:text-[3.25rem] font-bold leading-[1.24] sm:leading-[1.18] tracking-tight text-foreground text-balance">
-          Entenda os lugares e as jornadas da{' '}
+          Entenda melhor a Bíblia visualizando{' '}
           <span className="font-normal normal-case text-terracotta font-migra italic">
-            Bíblia
+            onde, quando e como
           </span>{' '}
-          com mapas visuais
+          as histórias aconteceram.
         </h1>
 
-        {/* Hero Transparent Image without background or frame */}
+        {/* Hero Mockup Image */}
         <div className="relative mx-auto mt-6 sm:mt-8 w-full max-w-4xl flex flex-col items-center justify-center">
-          
           {/* Selo: Aprovado por leitores da Bíblia */}
-          <div 
+          <div
             className="absolute -top-3 right-1 xs:right-3 sm:-top-2 sm:right-6 md:right-10 lg:right-14 z-20 -rotate-3 hover:rotate-0 hover:scale-105 transition-all duration-300 drop-shadow-xl select-none"
             aria-label="Selo Aprovado por leitores da Bíblia"
           >
@@ -77,10 +52,7 @@ export const Hero: React.FC<HeroProps> = ({ onCtaClick }) => {
                 </linearGradient>
               </defs>
 
-              {/* Outer Outer Ring with Petrol Base */}
               <circle cx="100" cy="100" r="95" fill="#0F2833" stroke="url(#heroSealGold)" strokeWidth="2.5" />
-              
-              {/* Outer Dotted Gold Ring */}
               <circle
                 cx="100"
                 cy="100"
@@ -91,14 +63,8 @@ export const Hero: React.FC<HeroProps> = ({ onCtaClick }) => {
                 strokeDasharray="3 3.5"
                 opacity="0.9"
               />
-
-              {/* Solid Gold Band */}
               <circle cx="100" cy="100" r="84" fill="url(#heroSealGold)" />
-
-              {/* Core Petrol Disc */}
               <circle cx="100" cy="100" r="80" fill="url(#heroSealNavy)" />
-
-              {/* Inner Dotted Accent Ring */}
               <circle
                 cx="100"
                 cy="100"
@@ -110,21 +76,14 @@ export const Hero: React.FC<HeroProps> = ({ onCtaClick }) => {
                 opacity="0.6"
               />
 
-              {/* 5 Golden Stars Arched at Top */}
               <g fill="#FDE68A" stroke="#B48222" strokeWidth="0.5">
-                {/* Star 1 */}
                 <polygon points="66,54 68,48 74,48 69,44 71,38 66,42 61,38 63,44 58,48 64,48" transform="scale(0.85) translate(12, 8)" />
-                {/* Star 2 */}
                 <polygon points="82,47 84,41 90,41 85,37 87,31 82,35 77,31 79,37 74,41 80,41" transform="scale(0.9) translate(9, 5)" />
-                {/* Star 3 (Center) */}
                 <polygon points="100,43 102.5,36 109,36 103.5,32 106,25 100,29.5 94,25 96.5,32 91,36 97.5,36" transform="translate(0, 10)" />
-                {/* Star 4 */}
                 <polygon points="118,47 120,41 126,41 121,37 123,31 118,35 113,31 115,37 110,41 116,41" transform="scale(0.9) translate(13, 5)" />
-                {/* Star 5 */}
                 <polygon points="134,54 136,48 142,48 137,44 139,38 134,42 129,38 131,44 126,48 132,48" transform="scale(0.85) translate(24, 8)" />
               </g>
 
-              {/* Badge Checkmark Emblem */}
               <circle cx="100" cy="71" r="12" fill="url(#heroSealGold)" />
               <path
                 d="M94.5 71.5 L98.5 75.5 L106 67"
@@ -135,7 +94,6 @@ export const Hero: React.FC<HeroProps> = ({ onCtaClick }) => {
                 strokeLinejoin="round"
               />
 
-              {/* Central Text: APROVADO */}
               <text
                 x="100"
                 y="102"
@@ -148,8 +106,6 @@ export const Hero: React.FC<HeroProps> = ({ onCtaClick }) => {
               >
                 APROVADO
               </text>
-
-              {/* Subtext 1: POR LEITORES */}
               <text
                 x="100"
                 y="119"
@@ -162,8 +118,6 @@ export const Hero: React.FC<HeroProps> = ({ onCtaClick }) => {
               >
                 POR LEITORES
               </text>
-
-              {/* Subtext 2: DA BÍBLIA */}
               <text
                 x="100"
                 y="136"
@@ -177,7 +131,6 @@ export const Hero: React.FC<HeroProps> = ({ onCtaClick }) => {
                 DA BÍBLIA
               </text>
 
-              {/* Bottom Arc: RECOMENDADO */}
               <path
                 id="heroSealBottomArc"
                 d="M 44,130 A 62,62 0 0,0 156,130"
@@ -216,47 +169,40 @@ export const Hero: React.FC<HeroProps> = ({ onCtaClick }) => {
 
         {/* Subheadline Below Image */}
         <p className="mx-auto mt-6 sm:mt-7 max-w-2xl sm:max-w-3xl text-[0.95rem] xs:text-[1rem] sm:text-lg leading-relaxed text-muted-foreground text-balance">
-          Uma coleção digital de mapas e páginas ilustradas para você{' '}
+          Mapas, trajetos, personagens e linhas do tempo reunidos{' '}
           <span className="font-semibold text-[#173B4D]">
-            visualizar onde as histórias bíblicas aconteceram
+            em uma única plataforma
           </span>{' '}
-          e os caminhos percorridos pelos personagens. Consulte junto com sua Bíblia e{' '}
+          para{' '}
           <span className="font-semibold text-[#173B4D] underline decoration-[#C85A32]/75 decoration-2 underline-offset-4">
-            compreenda melhor o contexto do que você lê
+            acompanhar seus momentos de estudo
           </span>
           .
         </p>
 
-        {/* Primary CTA */}
+        {/* Primary CTA (sem animação de pulso) */}
         <div className="mt-6 sm:mt-8 flex justify-center">
           <button
+            type="button"
             onClick={onCtaClick}
             id="hero-cta-btn"
-            className="animate-breathe inline-flex w-full sm:w-auto items-center justify-center rounded-xl bg-[#173B4D] px-8 sm:px-12 py-4 sm:py-5 text-center text-sm sm:text-base font-bold tracking-wide uppercase text-white transition-colors hover:bg-[#173B4D]/90 shadow-md cursor-pointer"
+            className="inline-flex w-full sm:w-auto items-center justify-center rounded-xl bg-[#173B4D] px-8 sm:px-12 py-4 sm:py-5 text-center text-sm sm:text-base font-bold tracking-wide uppercase text-white transition-colors duration-200 hover:bg-[#173B4D]/90 shadow-md cursor-pointer"
           >
-            QUERO ACESSAR O ATLAS COMPLETO
+            QUERO ESTUDAR COM O ATLAS
           </button>
         </div>
 
-        {/* Dynamic Rotating Audience Line */}
-        <div className="mt-5 sm:mt-6 flex items-center justify-center">
-          <div className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-[#FAF8F5] border border-[#EAE5DB] shadow-2xs">
-            <span className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-[#5C6E75] shrink-0">
-              Feito para
+        {/* Compact Security Line Below CTA */}
+        <div className="mt-4 sm:mt-5 flex flex-wrap items-center justify-center gap-x-4 xs:gap-x-6 gap-y-2 text-xs sm:text-sm font-medium text-[#5C6E75]">
+          {TRUST_ITEMS.map((item) => (
+            <span key={item} className="inline-flex items-center gap-1.5 whitespace-nowrap">
+              <Check className="h-3.5 w-3.5 text-[#16A34A] stroke-[3] shrink-0" />
+              <span>{item}</span>
             </span>
-            <span className="text-[#C4932F] font-bold select-none text-xs sm:text-sm">→</span>
-            <span
-              className={`font-migra italic font-bold text-[#173B4D] text-sm sm:text-base transition-all duration-300 min-w-[170px] sm:min-w-[210px] text-left ${
-                isFading ? 'opacity-0 -translate-y-0.5' : 'opacity-100 translate-y-0'
-              }`}
-            >
-              {AUDIENCE_ITEMS[audienceIndex]}
-            </span>
-          </div>
+          ))}
         </div>
 
       </div>
     </section>
   );
 };
-

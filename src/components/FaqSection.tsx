@@ -87,18 +87,19 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onCtaClick }) => {
         <div className="mt-12 sm:mt-14 flex flex-col items-center">
           {onCtaClick ? (
             <button
+              type="button"
               onClick={onCtaClick}
-              className="animate-breathe group inline-flex w-full sm:w-auto items-center justify-center gap-3 rounded-xl bg-[#265342] px-8 sm:px-12 py-4 sm:py-5 text-sm sm:text-base font-bold uppercase tracking-[0.1em] text-white shadow-xl transition-all duration-300 hover:bg-[#1f4537] hover:scale-[1.02] active:scale-[0.99] cursor-pointer"
+              className="group inline-flex w-full sm:w-auto items-center justify-center gap-3 rounded-xl bg-[#265342] px-8 sm:px-12 py-4 sm:py-5 text-sm sm:text-base font-bold uppercase tracking-[0.1em] text-white shadow-xl transition-all duration-300 hover:bg-[#1f4537] hover:scale-[1.02] active:scale-[0.99] cursor-pointer"
             >
-              <span>TIREI MINHAS DÚVIDAS, QUERO O ATLAS</span>
+              <span>QUERO ESTUDAR COM O ATLAS</span>
               <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
             </button>
           ) : (
             <a
               href={checkoutUrl}
-              className="animate-breathe group inline-flex w-full sm:w-auto items-center justify-center gap-3 rounded-xl bg-[#265342] px-8 sm:px-12 py-4 sm:py-5 text-sm sm:text-base font-bold uppercase tracking-[0.1em] text-white shadow-xl transition-all duration-300 hover:bg-[#1f4537] hover:scale-[1.02] active:scale-[0.99] cursor-pointer"
+              className="group inline-flex w-full sm:w-auto items-center justify-center gap-3 rounded-xl bg-[#265342] px-8 sm:px-12 py-4 sm:py-5 text-sm sm:text-base font-bold uppercase tracking-[0.1em] text-white shadow-xl transition-all duration-300 hover:bg-[#1f4537] hover:scale-[1.02] active:scale-[0.99] cursor-pointer"
             >
-              <span>TIREI MINHAS DÚVIDAS, QUERO O ATLAS</span>
+              <span>QUERO ESTUDAR COM O ATLAS</span>
               <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
             </a>
           )}
