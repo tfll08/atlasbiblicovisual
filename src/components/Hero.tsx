@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Check } from 'lucide-react';
 
 interface HeroProps {
@@ -6,12 +6,34 @@ interface HeroProps {
 }
 
 const TRUST_ITEMS = [
-  'Acesso imediato',
+  'Acesso vitalício e imediato',
   'Pagamento único',
   'Garantia de 7 dias',
 ];
 
+const AUDIENCE_ITEMS = [
+  'quem estuda a Bíblia',
+  'professores de EBD',
+  'líderes e pregadores',
+  'quem prepara aulas e mensagens',
+];
+
 export const Hero: React.FC<HeroProps> = ({ onCtaClick }) => {
+  const [audienceIndex, setAudienceIndex] = useState(0);
+  const [isFading, setIsFading] = useState(false);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setIsFading(true);
+      setTimeout(() => {
+        setAudienceIndex((prev) => (prev + 1) % AUDIENCE_ITEMS.length);
+        setIsFading(false);
+      }, 350);
+    }, 2800);
+
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <section id="hero" className="bg-white px-3.5 xs:px-4 sm:px-6 pt-8 sm:pt-14 pb-14 sm:pb-20">
       <div className="mx-auto max-w-6xl text-center">
@@ -200,6 +222,23 @@ export const Hero: React.FC<HeroProps> = ({ onCtaClick }) => {
               <span>{item}</span>
             </span>
           ))}
+        </div>
+
+        {/* Dynamic Rotating Audience Line */}
+        <div className="mt-4 sm:mt-5 flex items-center justify-center">
+          <div className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-[#FAF8F5] border border-[#EAE5DB] shadow-2xs">
+            <span className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-[#5C6E75] shrink-0">
+              Feito para
+            </span>
+            <span className="text-[#C4932F] font-bold select-none text-xs sm:text-sm">→</span>
+            <span
+              className={`font-migra italic font-bold text-[#173B4D] text-sm sm:text-base transition-all duration-300 min-w-[170px] sm:min-w-[210px] text-left ${
+                isFading ? 'opacity-0 -translate-y-0.5' : 'opacity-100 translate-y-0'
+              }`}
+            >
+              {AUDIENCE_ITEMS[audienceIndex]}
+            </span>
+          </div>
         </div>
 
       </div>

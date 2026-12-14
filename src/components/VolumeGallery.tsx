@@ -133,12 +133,12 @@ export const VolumeGallery: React.FC<VolumeGalleryProps> = ({ onCtaClick }) => {
           </span>
 
           <h2 className="mt-3 mx-auto max-w-3xl font-heading text-2xl sm:text-3xl lg:text-4xl font-bold leading-snug tracking-tight text-[#173B4D] text-balance break-words">
-            Descubra os lugares que marcaram as histórias da{' '}
-            <span className="font-migra italic text-[#C4932F]">Bíblia</span>.
+            Escolha uma história e descubra{' '}
+            <span className="font-migra italic text-[#C4932F]">onde tudo aconteceu.</span>
           </h2>
 
           <p className="mt-3.5 mx-auto max-w-2xl text-[0.95rem] sm:text-base md:text-lg leading-relaxed text-[#5C6E75] text-balance">
-            Escolha um dos volumes abaixo e conheça algumas das páginas que você poderá consultar durante seus estudos.
+            Navegue pelos quatro volumes e amplie os mapas para conhecer os detalhes que você poderá explorar durante seus estudos.
           </p>
         </div>
 

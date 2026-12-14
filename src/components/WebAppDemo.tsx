@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Globe, Smartphone, Download, CheckCircle2, ZoomIn, X, ArrowRight } from 'lucide-react';
+import { Globe, Smartphone, Download, Layers, Compass, ZoomIn, X, ArrowRight } from 'lucide-react';
 
 interface WebAppDemoProps {
   onCtaClick?: () => void;
@@ -14,15 +14,19 @@ const WEB_APP_FEATURES = [
   },
   {
     icon: Smartphone,
-    text: 'Adicione à tela inicial do celular.',
+    text: 'Adicione à tela inicial do celular, como um aplicativo.',
   },
   {
     icon: Download,
-    text: 'Baixe os materiais para consultar offline.',
+    text: 'Baixe seus materiais para consultar offline.',
   },
   {
-    icon: CheckCircle2,
-    text: 'Sem mensalidades.',
+    icon: Layers,
+    text: 'Encontre todas as suas compras em um só lugar.',
+  },
+  {
+    icon: Compass,
+    text: 'Explore novos materiais complementares.',
   },
 ];
 
@@ -67,7 +71,7 @@ export const WebAppDemo: React.FC<WebAppDemoProps> = ({ onCtaClick }) => {
           </h2>
 
           <p className="mt-3.5 mx-auto max-w-2xl text-[0.95rem] sm:text-base md:text-lg leading-relaxed text-[#D1E0E5] text-balance">
-            Acesse pelo celular, escolha o tema que deseja estudar e consulte os mapas, trajetos e guias enquanto acompanha sua leitura da Bíblia.
+            Acesse sua biblioteca digital pelo celular, consulte os materiais adquiridos, baixe seus PDFs e descubra novos conteúdos para aprofundar seus estudos.
           </p>
         </div>
 
@@ -118,13 +122,15 @@ export const WebAppDemo: React.FC<WebAppDemoProps> = ({ onCtaClick }) => {
             </div>
           </div>
 
-          {/* 4 Compact Benefits + CTA */}
+          {/* 5 Compact Benefits + CTA */}
           <div className="lg:col-span-7 flex flex-col justify-center">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3.5 sm:gap-4">
-              {WEB_APP_FEATURES.map(({ icon: Icon, text }) => (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
+              {WEB_APP_FEATURES.map(({ icon: Icon, text }, index) => (
                 <div
                   key={text}
-                  className="flex items-center gap-3.5 rounded-2xl bg-white/10 border border-white/15 p-4 sm:p-5 text-left backdrop-blur-xs transition-colors hover:bg-white/[0.14]"
+                  className={`flex items-center gap-3.5 rounded-2xl bg-white/10 border border-white/15 p-4 sm:p-5 text-left backdrop-blur-xs transition-colors hover:bg-white/[0.14] ${
+                    index === WEB_APP_FEATURES.length - 1 ? 'sm:col-span-2' : ''
+                  }`}
                 >
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E5C158]/20 text-[#FDE68A] border border-[#E5C158]/30">
                     <Icon className="h-5 w-5" />
